@@ -56,6 +56,7 @@
     setupNotes();
     setupReport(links);
     setupFabHint();
+    setupArtFrames();
   }
 
   // ── Active section + progress ────────────────────────────────────────
@@ -224,6 +225,26 @@
       paint(id, h, btn);
     });
     count();
+  }
+
+  // ── Animated ASCII art ───────────────────────────────────────────────
+  // A hero meta `art:` given as a list of frames (front matter) is played as a
+  // loop: the London Eye turns and the Thames ripples. Off for reduced motion.
+  function setupArtFrames() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Array.prototype.forEach.call(document.querySelectorAll(".vv-art[data-frames]"), function (pre) {
+      if (pre.dataset.playing) return;
+      var frames;
+      try { frames = JSON.parse(pre.dataset.frames); } catch (e) { return; }
+      if (!frames || frames.length < 2 || reduce) return;
+      pre.dataset.playing = "1";
+      var i = 0;
+      setInterval(function () {
+        if (document.hidden) return;
+        i = (i + 1) % frames.length;
+        pre.textContent = frames[i];
+      }, 450);
+    });
   }
 
   // ── Report/Notes hint ────────────────────────────────────────────────
