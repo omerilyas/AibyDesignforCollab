@@ -79,6 +79,7 @@ extra_javascript:
 
 hooks:
   - hooks/image_size.py
+  - hooks/asset_version.py
 
 plugins:
   - search
