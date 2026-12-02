@@ -14,7 +14,7 @@ meta:
       - Shane Long
       - Venky Yechuri
   - label: EVENT
-    value: AI by Design
+    value: Cisco Live 2027 London
   - label: LAB TIME
     value: ~114 min
   - label: UPDATED

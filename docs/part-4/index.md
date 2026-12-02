@@ -13,6 +13,8 @@ meta:
       - Kevin Ian Barrow
       - Shane Long
       - Venky Yechuri
+  - label: EVENT
+    value: Cisco Live 2027 London
   - label: STACK
     value: Python · LangChain · Google Colab · Webex
   - label: LAB TIME
