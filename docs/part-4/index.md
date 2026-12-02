@@ -110,13 +110,21 @@ Click **Notes** (bottom-right) to open a scratchpad that stays with you on both 
 !!! danger "Be mindful with secrets"
     Even though the notepad is local to your browser, treat any **API keys, tokens, or passwords** the way you would on any shared workstation. If you're on a shared/dCloud machine, **clear your notes** before logging out so the next user can't see them.
 
-### Your lab proctor { #proctors data-toc-label="Your lab proctor" }
+### Your lab proctors { #proctors data-toc-label="Your lab proctors" }
 
-Need help? Raise your hand or reach out to me.
+Need help? Raise your hand or reach out to any of us.
 
 <div class="people" markdown>
 
 <div class="person"><span class="nm">Omer Ilyas</span><span class="rl">Principal Technical Marketing Engineer</span><span class="em">oilyas@cisco.com</span></div>
+
+<div class="person"><span class="nm">Hussain Ali</span><span class="rl">Technical Marketing Engineering Technical Leader</span><span class="em">husali@cisco.com</span></div>
+
+<div class="person"><span class="nm">Kevin Ian Barrow</span><span class="rl">Technical Marketing Engineering Technical Leader</span><span class="em">kebarrow@cisco.com</span></div>
+
+<div class="person"><span class="nm">Shane Long</span><span class="rl">Leader, Technical Marketing Engineering</span><span class="em">shalong@cisco.com</span></div>
+
+<div class="person"><span class="nm">Venky Yechuri</span><span class="rl">Technical Projects Systems Engineer</span><span class="em">vyechuri@cisco.com</span></div>
 
 </div>
 
