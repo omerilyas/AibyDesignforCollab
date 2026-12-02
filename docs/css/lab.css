@@ -70,7 +70,9 @@
 /* Map the tokens onto Material's variables (both schemes). */
 :root,
 [data-md-color-scheme="default"],
-[data-md-color-scheme="slate"] {
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="geek"],
+[data-md-color-scheme="vintage"] {
   --md-text-font: "Geist";
   --md-code-font: "Geist Mono";
   --md-default-bg-color: var(--bg);
@@ -108,7 +110,116 @@
   --md-shadow-z2: 0 0 0 1px var(--line-soft);
   --md-shadow-z3: 0 0 0 1px var(--line);
 }
-[data-md-color-scheme="slate"] { color-scheme: dark; }
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="geek"] { color-scheme: dark; }
+
+/* ---------- Fun modes: Geek and Vintage ----------------------------------
+   Two extra palette entries in mkdocs.yml; the theme toggle cycles
+   Light -> Dark -> Geek -> Vintage. Everything below is scoped to them. */
+[data-md-color-scheme="geek"] {
+  --bg: #050a06;
+  --bg-raised: #0a140c;
+  --panel: #0c180e;
+  --ink: #c6f7cf;
+  --ink-2: #8fd49c;
+  --ink-3: #5fa86d;
+  --ink-4: #376b42;
+  --ink-rgb: 198, 247, 207;
+  --line: #33ff6638;
+  --line-soft: #33ff661a;
+  --accent: #33ff66;
+  --ok: #33ff66;
+  --info: #5fd7ff;
+  --tip: #ffb000;
+  --warn: #ffd23f;
+  --success: #00f5b0;
+  --tagline: var(--accent);
+  --img-edge: #33ff6633;
+  --danger: #ff5f56;
+  --syn-kw: #ffb000;
+  --syn-str: #33ff66;
+  --syn-num: #5fd7ff;
+  --syn-fn: #b8f2ff;
+  --syn-cm: #4f8a5b;
+  --sans: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace, var(--emoji);
+  --display: "VT323", "Geist Mono", ui-monospace, monospace;
+}
+[data-md-color-scheme="geek"] .hero h1,
+[data-md-color-scheme="geek"] .md-typeset.prose h2,
+[data-md-color-scheme="geek"] .md-typeset.prose h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: var(--accent);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+[data-md-color-scheme="geek"] .hero h1 { font-size: 2.6rem; line-height: 1.05; }
+[data-md-color-scheme="geek"] .md-typeset.prose h2 { font-size: 1.9rem; }
+[data-md-color-scheme="geek"] .md-typeset.prose h3 { font-size: 1.35rem; }
+[data-md-color-scheme="geek"] .hero h1::after {
+  content: "_";
+  margin-left: .1em;
+  animation: geek-cursor 1.05s steps(1) infinite;
+}
+@keyframes geek-cursor { 50% { opacity: 0; } }
+/* Faint CRT scanlines over the whole page; clicks pass through. */
+[data-md-color-scheme="geek"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, .18) 2px 3px);
+}
+
+[data-md-color-scheme="vintage"] {
+  --bg: #f2e8d0;
+  --bg-raised: #e9dcbc;
+  --panel: #ece1c4;
+  --ink: #2a1f15;
+  --ink-2: #4d3c2b;
+  --ink-3: #7a6449;
+  --ink-4: #a8916f;
+  --ink-rgb: 42, 31, 21;
+  --line: #2a1f153d;
+  --line-soft: #2a1f151f;
+  --accent: #9a3b22;
+  --ok: #56682a;
+  --info: #2f5670;
+  --tip: #6d4677;
+  --warn: #9a5f12;
+  --success: #2c6a5b;
+  --tagline: var(--accent);
+  --img-edge: #2a1f1533;
+  --danger: #962a1c;
+  --syn-kw: #8a2f4f;
+  --syn-str: #56682a;
+  --syn-num: #2c6a5b;
+  --syn-fn: #2f5670;
+  --syn-cm: #9a8768;
+  --sans: "Libre Baskerville", "Iowan Old Style", Georgia, "Times New Roman", serif, var(--emoji);
+  --mono: "Courier Prime", "Courier New", Courier, monospace, var(--emoji);
+  --display: "Playfair Display", Georgia, serif;
+}
+/* Aged paper: soft blotches plus a vignette, fixed behind the content. */
+[data-md-color-scheme="vintage"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 250, 235, .55), transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(150, 110, 60, .10), transparent 60%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(90, 60, 25, .16) 100%);
+  background-attachment: fixed;
+}
+[data-md-color-scheme="vintage"] .md-main,
+[data-md-color-scheme="vintage"] .md-container { background: transparent; }
+[data-md-color-scheme="vintage"] .hero h1,
+[data-md-color-scheme="vintage"] .md-typeset.prose h2,
+[data-md-color-scheme="vintage"] .md-typeset.prose h3 {
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+[data-md-color-scheme="vintage"] .md-typeset.prose { font-size: .78rem; line-height: 1.75; }
+[data-md-color-scheme="vintage"] .md-typeset.prose img { filter: sepia(.18) contrast(.97); }
 
 html { scroll-behavior: smooth; scrollbar-color: var(--ink-4) var(--bg); }
 body {

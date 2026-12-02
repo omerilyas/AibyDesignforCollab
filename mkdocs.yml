@@ -23,6 +23,18 @@ theme:
       primary: custom
       accent: custom
       toggle:
+        icon: material/console
+        name: Switch to geek mode
+    - scheme: geek
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/typewriter
+        name: Switch to vintage mode
+    - scheme: vintage
+      primary: custom
+      accent: custom
+      toggle:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
