@@ -6,8 +6,9 @@ headline: "Webex MCP for AI Clients"
 standfirst: "A step-by-step lab for Webex Messaging. Connect Webex to agentic workflows using Codex, a Webex Client Identity Token (WCIT) and MCP elicitation."
 meta:
   - label: SESSION
+    intro: "Delivered by:"
     value:
-      - Delivered by Omer Ilyas
+      - Omer Ilyas
       - Hussain Ali
       - Kevin Ian Barrow
       - Shane Long

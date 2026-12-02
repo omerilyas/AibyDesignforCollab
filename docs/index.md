@@ -6,8 +6,9 @@ headline: "AI by Design for Collaboration"
 standfirst: "Turn on the Cisco AI Assistant, then try AI in Webex Messaging, Calling and Meetings, one hands-on module at a time."
 meta:
   - label: SESSION
+    intro: "Delivered by:"
     value:
-      - Delivered by Omer Ilyas
+      - Omer Ilyas
       - Hussain Ali
       - Kevin Ian Barrow
       - Shane Long

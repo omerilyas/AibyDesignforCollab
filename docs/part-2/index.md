@@ -6,8 +6,9 @@ headline: "Webex Calling AI Receptionist & Customer Assist"
 standfirst: "Set up a virtual receptionist for Webex Calling that answers incoming calls, responds to common questions from your knowledge base, and transfers callers to a queue or a person. You build and manage all of it in Collaboration Control Hub."
 meta:
   - label: SESSION
+    intro: "Delivered by:"
     value:
-      - Delivered by Omer Ilyas
+      - Omer Ilyas
       - Hussain Ali
       - Kevin Ian Barrow
       - Shane Long

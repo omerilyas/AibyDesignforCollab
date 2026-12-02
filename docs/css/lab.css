@@ -331,6 +331,7 @@ body {
 }
 .hero .meta .vv { font-size: .72rem; line-height: 1.45; color: var(--ink); text-indent: -1.2em; padding-left: 1.2em; }
 .hero .meta .vv::before { content: "└ "; font-family: var(--mono); color: var(--ink-4); }
+.hero .meta .vv-intro { color: var(--ink-3); }
 
 /* ---------- Body grid + rail -------------------------------------------- */
 .body-grid {

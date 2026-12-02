@@ -6,8 +6,9 @@ headline: "Building AI-Powered Messaging with LangChain & Webex"
 standfirst: "Go from using AI to building it. Read Webex messages through the API, then build Ask Me Anything, space summaries and a rewrite assistant with LangChain."
 meta:
   - label: SESSION
+    intro: "Delivered by:"
     value:
-      - Delivered by Omer Ilyas
+      - Omer Ilyas
       - Hussain Ali
       - Kevin Ian Barrow
       - Shane Long

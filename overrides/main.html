@@ -50,7 +50,7 @@
         {% if m.meta %}
           <div class="meta">
             {% for item in m.meta %}
-              <div><div class="lb">{{ item.label }}</div><div class="vv">{% if item.value is string %}{{ item.value }}{% else %}{{ item.value | join('<br>') }}{% endif %}</div></div>
+              <div><div class="lb">{{ item.label }}</div><div class="vv">{% if item.intro %}<span class="vv-intro">{{ item.intro }}</span><br>{% endif %}{% if item.value is string %}{{ item.value }}{% else %}{{ item.value | join('<br>') }}{% endif %}</div></div>
             {% endfor %}
           </div>
         {% endif %}
