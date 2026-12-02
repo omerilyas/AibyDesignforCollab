@@ -72,7 +72,8 @@
 [data-md-color-scheme="default"],
 [data-md-color-scheme="slate"],
 [data-md-color-scheme="geek"],
-[data-md-color-scheme="vintage"] {
+[data-md-color-scheme="vintage"],
+[data-md-color-scheme="ciscolive"] {
   --md-text-font: "Geist";
   --md-code-font: "Geist Mono";
   --md-default-bg-color: var(--bg);
@@ -111,7 +112,8 @@
   --md-shadow-z3: 0 0 0 1px var(--line);
 }
 [data-md-color-scheme="slate"],
-[data-md-color-scheme="geek"] { color-scheme: dark; }
+[data-md-color-scheme="geek"],
+[data-md-color-scheme="ciscolive"] { color-scheme: dark; }
 
 /* ---------- Fun modes: Geek and Vintage ----------------------------------
    Two extra palette entries in mkdocs.yml; the theme toggle cycles
@@ -220,6 +222,78 @@
 }
 [data-md-color-scheme="vintage"] .md-typeset.prose { font-size: .78rem; line-height: 1.75; }
 [data-md-color-scheme="vintage"] .md-typeset.prose img { filter: sepia(.18) contrast(.97); }
+
+/* Cisco Live London: midnight navy with the event's blue -> cyan -> magenta
+   -> orange gradient (colours from ciscolive.com theme26-brand.css). */
+[data-md-color-scheme="ciscolive"] {
+  --bg: #07182d;
+  --bg-raised: #0c2240;
+  --panel: #0d274d;
+  --ink: #ffffff;
+  --ink-2: #c9d6ea;
+  --ink-3: #8fa3c2;
+  --ink-4: #4f6687;
+  --ink-rgb: 255, 255, 255;
+  --line: #ffffff2e;
+  --line-soft: #ffffff17;
+  --accent: #02c8ff;
+  --ok: #7ad35a;
+  --info: #7fb0ff;
+  --tip: #ff5fb0;
+  --warn: #ffab0f;
+  --success: #2ee6c5;
+  --tagline: var(--accent);
+  --img-edge: #ffffff26;
+  --danger: #ff6b6b;
+  --syn-kw: #ff5fb0;
+  --syn-str: #9be07a;
+  --syn-num: #ffab0f;
+  --syn-fn: #02c8ff;
+  --syn-cm: #6f86a8;
+  --cl-gradient: linear-gradient(to right, #0a60ff, #02c8ff, #ff007f, #ff9000);
+}
+/* Soft brand glows behind the page. */
+[data-md-color-scheme="ciscolive"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 85% 0%, rgba(10, 96, 255, .28), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 0% 30%, rgba(255, 0, 127, .12), transparent 70%);
+  background-attachment: fixed;
+}
+[data-md-color-scheme="ciscolive"] .md-main,
+[data-md-color-scheme="ciscolive"] .md-container { background: transparent; }
+/* Gradient rule under the top bar and under the hero. */
+[data-md-color-scheme="ciscolive"] .md-header.lab-nav { box-shadow: none; border-bottom: 0; }
+[data-md-color-scheme="ciscolive"] .md-header.lab-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--cl-gradient);
+}
+[data-md-color-scheme="ciscolive"] .hero::after { height: 2px; background: var(--cl-gradient); opacity: .7; }
+/* Gradient headline and tagline, as on the event site. */
+[data-md-color-scheme="ciscolive"] .hero h1,
+[data-md-color-scheme="ciscolive"] .md-typeset.prose .tagline span {
+  background: var(--cl-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-md-color-scheme="ciscolive"] .md-typeset.prose h2 { color: var(--ink); }
+[data-md-color-scheme="ciscolive"] .md-typeset.prose h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: .5rem;
+  background: var(--cl-gradient);
+}
+[data-md-color-scheme="ciscolive"] .cat-chip { border-color: #02c8ff; color: #02c8ff; }
+[data-md-color-scheme="ciscolive"] .notes-fab,
+[data-md-color-scheme="ciscolive"] .report-fab { color: #fff; background: #0a60ff; }
 
 html { scroll-behavior: smooth; scrollbar-color: var(--ink-4) var(--bg); }
 body {

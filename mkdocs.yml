@@ -35,6 +35,12 @@ theme:
       primary: custom
       accent: custom
       toggle:
+        icon: material/bridge
+        name: Switch to Cisco Live London mode
+    - scheme: ciscolive
+      primary: custom
+      accent: custom
+      toggle:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
