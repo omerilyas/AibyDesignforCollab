@@ -55,6 +55,7 @@
     setupRailTitle();
     setupNotes();
     setupReport(links);
+    setupFabHint();
   }
 
   // ── Active section + progress ────────────────────────────────────────
@@ -223,6 +224,44 @@
       paint(id, h, btn);
     });
     count();
+  }
+
+  // ── Report/Notes hint ────────────────────────────────────────────────
+  // On each page load the REPORT and NOTES buttons pulse with a short label
+  // beside them; it fades once the student scrolls about 150px or opens one.
+  function setupFabHint() {
+    var hints = [
+      [".report-fab", "Spotted a problem? Report it \u2192"],
+      [".notes-fab", "Keep notes as you go \u2192"]
+    ];
+    var fabs = [];
+    hints.forEach(function (h) {
+      var fab = document.querySelector(h[0]);
+      if (!fab || fab.hidden || fab.querySelector(".fab-hint")) return;
+      var label = document.createElement("span");
+      label.className = "fab-hint";
+      label.setAttribute("aria-hidden", "true");
+      label.textContent = h[1];
+      fab.appendChild(label);
+      fab.classList.add("fab-hinting");
+      fabs.push(fab);
+    });
+    if (!fabs.length) return;
+
+    var startY = null;
+    function dismiss() {
+      fabs.forEach(function (fab) { fab.classList.remove("fab-hinting"); });
+      window.removeEventListener("scroll", onScroll);
+    }
+    function onScroll() {
+      if (startY === null) return;
+      if (Math.abs(window.scrollY - startY) > 150) dismiss();
+    }
+    // Measure from where the page settles, so a restored scroll position
+    // on refresh doesn't dismiss the hint straight away.
+    setTimeout(function () { startY = window.scrollY; }, 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    fabs.forEach(function (fab) { fab.addEventListener("click", dismiss); });
   }
 
   // ── Notes ────────────────────────────────────────────────────────────

@@ -1133,6 +1133,37 @@ body {
 }
 .report-fab:hover { transform: translateY(-2px); }
 .report-fab[hidden] { display: none; }
+
+/* Report/Notes hint (lab.js setupFabHint): pulse + label on page load,
+   removed once the student scrolls. Uses theme tokens, so it follows light/dark. */
+.fab-hint {
+  position: absolute;
+  right: calc(100% + .7rem);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .03em;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--accent);
+  padding: .35rem .6rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.fab-hinting .fab-hint { opacity: 1; }
+.fab-hinting { animation: fab-pulse 1.8s ease-out infinite; }
+@keyframes fab-pulse {
+  0%   { box-shadow: 0 6px 24px rgba(0, 0, 0, .18), 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); }
+  70%  { box-shadow: 0 6px 24px rgba(0, 0, 0, .18), 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 6px 24px rgba(0, 0, 0, .18), 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab-hinting { animation: none; outline: 2px solid var(--accent); outline-offset: 3px; }
+}
 .report-panel form { display: flex; flex-direction: column; margin: 0; }
 .report-panel label {
   display: flex;
