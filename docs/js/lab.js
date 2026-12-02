@@ -227,19 +227,21 @@
   }
 
   // ── Report/Notes hint ────────────────────────────────────────────────
-  // On each page load the REPORT and NOTES buttons pulse with a short label
-  // beside them; it fades once the student scrolls about 150px or opens one.
+  // On each page load the REPORT and NOTES buttons and the theme toggle pulse
+  // with a short label; it fades once the student scrolls about 150px or
+  // clicks one of them.
   function setupFabHint() {
     var hints = [
       [".report-fab", "Spotted a problem? Report it \u2192"],
-      [".notes-fab", "Keep notes as you go \u2192"]
+      [".notes-fab", "Keep notes as you go \u2192"],
+      [".lab-nav .md-header__option", "Change the look here \u2191", "theme-hint"]
     ];
     var fabs = [];
     hints.forEach(function (h) {
       var fab = document.querySelector(h[0]);
       if (!fab || fab.hidden || fab.querySelector(".fab-hint")) return;
       var label = document.createElement("span");
-      label.className = "fab-hint";
+      label.className = "fab-hint" + (h[2] ? " " + h[2] : "");
       label.setAttribute("aria-hidden", "true");
       label.textContent = h[1];
       fab.appendChild(label);

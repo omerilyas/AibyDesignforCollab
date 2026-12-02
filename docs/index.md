@@ -15,6 +15,14 @@ meta:
       - Venky Yechuri
   - label: EVENT
     value: Cisco Live 2027 London
+    art: |2-
+          .-"""-.              /\
+         / \ | / \            |[]|
+        |--( o )--|           |()|
+         \ / | \ /            |##|
+          '-/ \-'             |##|
+       ____/___\______________|##|_
+       ~~~~~~~~~/ \~/ \~/ \~~~|##|~
   - label: LAB TIME
     value: ~114 min
   - label: REVISION

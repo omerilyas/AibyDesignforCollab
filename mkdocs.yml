@@ -11,15 +11,20 @@ theme:
   font: false # fonts are loaded in overrides/main.html
   favicon: assets/favicon.svg
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    # First entry is the default. The toggle cycles Cisco Live London -> Light -> Dark -> Geek.
+    - scheme: ciscolive
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+    - scheme: slate
       primary: custom
       accent: custom
       toggle:
@@ -29,20 +34,8 @@ theme:
       primary: custom
       accent: custom
       toggle:
-        icon: material/typewriter
-        name: Switch to vintage mode
-    - scheme: vintage
-      primary: custom
-      accent: custom
-      toggle:
         icon: material/bridge
         name: Switch to Cisco Live London mode
-    - scheme: ciscolive
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
   features:
     - search.suggest
     - search.highlight

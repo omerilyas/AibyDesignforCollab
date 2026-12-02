@@ -53,6 +53,9 @@
         {% endif %}
       {% endif %}
       {% if not config.theme.palette is mapping %}
+        {#- Saved choices store a position in the palette list; the list changed
+            (Vintage removed, Cisco Live London first), so clear them once. -#}
+        <script>try{if(__md_get("__lab_palette_v")!==2){__md_set("__palette",null);__md_set("__lab_palette_v",2)}}catch(e){}</script>
         {% include "partials/javascripts/palette.html" %}
       {% endif %}
       {% if "material/search" in config.plugins %}
