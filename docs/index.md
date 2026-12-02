@@ -6,13 +6,18 @@ headline: "AI by Design for Collaboration"
 standfirst: "Turn on the Cisco AI Assistant, then try AI in Webex Messaging, Calling and Meetings, one hands-on module at a time."
 meta:
   - label: SESSION
-    value: Delivered by Omer Ilyas
+    value:
+      - Delivered by Omer Ilyas
+      - Hussain Ali
+      - Kevin Ian Barrow
+      - Shane Long
+      - Venky Yechuri
   - label: EVENT
     value: AI by Design
   - label: LAB TIME
     value: ~114 min
   - label: UPDATED
-    value: October 2026
+    value: December 2026
 ---
 
 ## About this lab { #about data-toc-label="About this lab" }

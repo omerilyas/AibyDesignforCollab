@@ -6,13 +6,18 @@ headline: "Building AI-Powered Messaging with LangChain & Webex"
 standfirst: "Go from using AI to building it. Read Webex messages through the API, then build Ask Me Anything, space summaries and a rewrite assistant with LangChain."
 meta:
   - label: SESSION
-    value: Delivered by Omer Ilyas
+    value:
+      - Delivered by Omer Ilyas
+      - Hussain Ali
+      - Kevin Ian Barrow
+      - Shane Long
+      - Venky Yechuri
   - label: STACK
     value: Python · LangChain · Google Colab · Webex
   - label: LAB TIME
     value: ~120 min
   - label: REVISION
-    value: v1 · October 2026
+    value: v1 · December 2026
 links:
   - title: "Part 1 · Webex AI lab guide"
     url: ""
