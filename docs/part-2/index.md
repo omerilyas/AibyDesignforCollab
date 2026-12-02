@@ -19,8 +19,8 @@ meta:
     value: Webex Calling
   - label: LAB TIME
     value: ~145 min
-  - label: UPDATED
-    value: December 2026
+  - label: REVISION
+    value: v1 · December 2026
 links:
   - title: "Part 1 · Webex AI lab guide"
     url: ""

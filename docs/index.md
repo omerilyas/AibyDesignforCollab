@@ -17,8 +17,8 @@ meta:
     value: Cisco Live 2027 London
   - label: LAB TIME
     value: ~114 min
-  - label: UPDATED
-    value: December 2026
+  - label: REVISION
+    value: v1 · December 2026
 ---
 
 ## About this lab { #about data-toc-label="About this lab" }
